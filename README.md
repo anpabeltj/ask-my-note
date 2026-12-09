@@ -2,7 +2,7 @@
 
 A Telegram bot that answers questions using my personal Obsidian notes as the only source of truth, and cites the note each answer came from.
 
-> Companion project: [Second Brain Intake](../n8n-second-brain) is the ingest side that creates the notes retrieved here. Both share the `Catatan ke Vector Store` ingest sub-workflow.
+> Companion project: [Second Brain Intake](https://github.com/anpabeltj/n8n-second-brain) is the intake side that creates the notes retrieved here. Both share the `Catatan ke Vector Store` ingest sub-workflow.
 
 ## Problem
 
@@ -43,9 +43,9 @@ n8n 2.39.8, Qdrant (Docker), Google Gemini (chat + embeddings), Telegram Bot API
 
 ## Import
 
-1. 1. Download `catatan-ke-vector-store.json` and `ask-my-note.json`.
+1. Download `catatan-ke-vector-store.json` and `ask-my-note.json`.
 2. Start Qdrant, bound to localhost only. If Docker containers on your host cannot resolve DNS, add a `dns:` block to the compose service.
-3. Import both workflows. Add a Gemini credential and a Telegram Bot credential.
+3. Import both workflows. Add a Gemini credential, a Qdrant credential and a Telegram Bot credential.
 4. In the ingest workflow, check the Qdrant collection name and the vault path.
 5. Run the ingest workflow once, then confirm `points_count` is above zero.
 6. Publish the agent workflow and ask it a question about a note you know.
