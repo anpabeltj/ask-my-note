@@ -35,7 +35,7 @@ Two workflows, deliberately separate.
 
 - **16 vectors** in collection `catatan`, 3072 dimensions.
 - Answers always carry the source filename, so every claim can be checked against the note.
-- Separate workflows keep ingestion cheap: a new note re-indexes one file, not the whole vault.
+- Ingestion is a full rebuild: the collection is deleted and every note is embedded again. Simple and always consistent at this size. At larger scale the next step is deleting and re-inserting only the changed note.
 
 ## Stack
 
@@ -43,7 +43,7 @@ n8n 2.39.8, Qdrant (Docker), Google Gemini (chat + embeddings), Telegram Bot API
 
 ## Import
 
-1. Download `catatan-ke-vector-store.json` and `tanya-catatanku.json`.
+1. 1. Download `catatan-ke-vector-store.json` and `ask-my-note.json`.
 2. Start Qdrant, bound to localhost only. If Docker containers on your host cannot resolve DNS, add a `dns:` block to the compose service.
 3. Import both workflows. Add a Gemini credential and a Telegram Bot credential.
 4. In the ingest workflow, check the Qdrant collection name and the vault path.
